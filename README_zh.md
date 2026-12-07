@@ -59,6 +59,7 @@ GUI、打包脚本、一整套音色库工具链——它已经远超"离线渲�
 | **实时余量** | OPM 核心约 3.1 倍实时；生产者线程约 2.2 倍 |
 | **EXE** | 单文件约 25 MB，无需安装、无需 Python |
 | **界面语言** | 中文 / English，运行时可切换 |
+| **可视化界面** | 另有 `OPM-RT-UI.exe`：钢琴卷帘、通道灯、示波器、频谱、寄存器视图 |
 
 ---
 
@@ -67,7 +68,8 @@ GUI、打包脚本、一整套音色库工具链——它已经远超"离线渲�
 ### 现成 EXE
 
 ```
-OPMMIDI-RT.exe
+OPMMIDI-RT.exe      # 简洁版
+OPM-RT-UI.exe       # 可视化版，见下方「可视化界面」
 ```
 
 把任意 `.opm` 音色库放在 EXE 旁边，在下拉框里选它即可。
@@ -89,10 +91,43 @@ python app.py
 
 ```powershell
 python -m pip install pyinstaller
-.\build_exe.ps1
+.\build_exe.ps1        # 简洁版 OPMMIDI-RT.exe
+.\build_exe_ui.ps1     # 可视化版 OPM-RT-UI.exe
 ```
 
 完整说明、排错表、PyInstaller 参数含义见 **[BUILD.md](BUILD.md)**。
+
+---
+
+## 可视化界面（OPM-RT UI）
+
+除了简洁版，仓库里还有一套可视化界面：钢琴卷帘、8 条 FM 通道的活动灯、
+示波器、频谱，以及四个调试页签（REGISTERS / DRIVER / WORK / DEBUG）。
+
+![OPM-RT UI](docs/screenshot_ui.png)
+
+```
+OPM-RT-UI.exe                       # 打包版
+python ui_visualizer.py song.mid    # 源码运行
+ui.cmd                              # 双击启动，可把 MIDI 拖上去
+```
+
+**界面是从作者的 OPNA 播放器移植过来的**，原项目：
+[OPNA-MIDI-Realtime](https://github.com/EriczjrWinter/OPNA-MIDI-Realtime)。
+移植时只换掉了芯片层（`opm_ui.py` 里把双端口 OPNA 换成单端口 OPM），
+布局和绘制代码基本沿用原样。
+
+比简洁版多出来的东西：
+
+| | |
+|---|---|
+| 视图 | 钢琴卷帘、通道活动灯、示波器、频谱、寄存器热力图 |
+| 调试页签 | DRIVER（每通道 note / prog / alg / TL）、WORK、DEBUG（静音 / 独奏） |
+| 额外开关 | OKI 芯片（6295 / 6258）、时钟（默认 1.056 MHz / X68K 4 MHz）、翻译层 |
+| 主题 | Human68k 米白 `#D0C0B0`；设 `OPM_UI_THEME=motorola` 切深色 |
+
+时钟档位锁定了芯片：`X68K 4MHz` 即 6258（15 625 Hz），`Default 1.056MHz` 即 6295（8 000 Hz）。
+只在鼓引擎选 `oki` 时才有实际影响。
 
 ---
 
@@ -316,6 +351,9 @@ MIDI ── parse_smf ──► 事件表（秒）
 | 文件 | 作用 |
 |---|---|
 | `app.py` | tkinter 图形界面（中/英），`--selfcheck` 诊断 |
+| `ui_visualizer.py` | 可视化界面（钢琴卷帘 / 通道灯 / 示波器 / 频谱 / 寄存器） |
+| `opm_ui.py` | 可视化界面接 OPM 的适配层：寄存器 tap、Config/Session 垫片、鼓钩子 |
+| `ui_config.py` / `version.py` | 可视化界面的配置存储与版本号 |
 | `rtplayer.py` | 命令行播放器 |
 | `player_session.py` | 组装核心+音色+鼓+引擎，GUI 与 EXE 共用 |
 | `rt_engine.py` | 实时引擎：事件切分、重采样、生产者线程、混音 |
@@ -325,7 +363,8 @@ MIDI ── parse_smf ──► 事件表（秒）
 | `player.py` | 离线 MIDI→WAV 渲染器（回归测试的参考实现） |
 | `core/` | Nuked OPM（LGPL-2.1）与 emu2149（MIT）源码 |
 | `tool/` | 音色库体检、声学审计、池子扫描、音色库组装 |
-| `build_exe.ps1` | 一键打包 EXE |
+| `build_exe.ps1` | 一键打包简洁版 EXE |
+| `build_exe_ui.ps1` | 一键打包可视化版 EXE |
 
 更细的开发记录（音色库构建流水线、三版对比、踩过的坑）见
 [docs/DEVELOPMENT_zh.md](docs/DEVELOPMENT_zh.md)。
@@ -388,3 +427,5 @@ OPMMIDI-RT.exe --selfcheck                             # 冻结包诊断
 - [mdxtools](https://github.com/vampirefrog/mdxtools) —— `mdx2opm`
 - 音色库提取自 [necopn-drv-reverse](https://github.com/EriczjrWinter/necopn-drv-reverse)
 - 实时引擎脱胎于作者的离线 OPM MIDI 渲染器
+- 可视化界面移植自 [OPNA-MIDI-Realtime](https://github.com/EriczjrWinter/OPNA-MIDI-Realtime)
+- [Cubic 11](https://github.com/ACh-K/Cubic-11) 像素字体（OFL-1.1）

@@ -65,6 +65,7 @@ baseline**: the realtime engine must match the offline renderer bit-for-bit
 | **Realtime headroom** | OPM core runs at ~3.1× realtime; producer thread at ~2.2× |
 | **EXE** | single file, ~25 MB, no installer, no Python required |
 | **UI languages** | Chinese / English, switchable at runtime |
+| **Visualizer** | separate `OPM-RT-UI.exe`: piano roll, channel meters, scope, spectrum, register view |
 
 ---
 
@@ -73,7 +74,8 @@ baseline**: the realtime engine must match the offline renderer bit-for-bit
 ### Prebuilt EXE
 
 ```
-OPMMIDI-RT.exe
+OPMMIDI-RT.exe      # compact player
+OPM-RT-UI.exe       # visualizer build, see "Visualizer UI" below
 ```
 
 Put any `.opm` voice bank next to the EXE and pick it in the dropdown.
@@ -95,11 +97,46 @@ The native cores (`opm.dll`, `ssg.dll`) are prebuilt and included — no compile
 
 ```powershell
 python -m pip install pyinstaller
-.\build_exe.ps1
+.\build_exe.ps1        # compact player  -> OPMMIDI-RT.exe
+.\build_exe_ui.ps1     # visualizer      -> OPM-RT-UI.exe
 ```
 
 Full instructions, troubleshooting table, and the exact PyInstaller flags:
 **[BUILD.md](BUILD.md)**.
+
+---
+
+## Visualizer UI (OPM-RT UI)
+
+Besides the compact player there is a visualizer build: piano roll, activity
+meters for the eight FM channels, oscilloscope, spectrum, and four debug tabs
+(REGISTERS / DRIVER / WORK / DEBUG).
+
+![OPM-RT UI](docs/screenshot_ui.png)
+
+```
+OPM-RT-UI.exe                       # prebuilt
+python ui_visualizer.py song.mid    # from source
+ui.cmd                              # double-click, or drop a MIDI on it
+```
+
+The interface is **ported from the author's OPNA player**:
+[OPNA-MIDI-Realtime](https://github.com/EriczjrWinter/OPNA-MIDI-Realtime).
+Only the chip layer was swapped (`opm_ui.py` maps the two-port OPNA register
+interface onto the single-port OPM); layout and drawing code are essentially
+unchanged.
+
+What it adds over the compact player:
+
+| | |
+|---|---|
+| Views | piano roll, channel meters, scope, spectrum, register heat map |
+| Debug tabs | DRIVER (per-channel note / prog / alg / TL), WORK, DEBUG (mute / solo) |
+| Extra switches | OKI chip (6295 / 6258), clock (Default 1.056 MHz / X68K 4 MHz), translation layer |
+| Theme | Human68k beige `#D0C0B0`; set `OPM_UI_THEME=motorola` for the dark variant |
+
+The clock preset pins the chip: `X68K 4MHz` means 6258 (15 625 Hz),
+`Default 1.056MHz` means 6295 (8 000 Hz). Only meaningful when drums are `oki`.
 
 ---
 
@@ -338,6 +375,9 @@ code, and aggressive optimization hurts locality.
 | File | Role |
 |---|---|
 | `app.py` | tkinter GUI (zh/en), `--selfcheck` diagnostics |
+| `ui_visualizer.py` | visualizer UI (piano roll / channel meters / scope / spectrum / registers) |
+| `opm_ui.py` | adapter that puts the visualizer on the OPM core: register tap, Config/Session shims, drum hooks |
+| `ui_config.py` / `version.py` | visualizer config store and version string |
 | `rtplayer.py` | CLI player |
 | `player_session.py` | assembles core + bank + drums + engine; shared by GUI and EXE |
 | `rt_engine.py` | realtime engine: event splitter, resampler, producer thread, mixer |
@@ -347,7 +387,8 @@ code, and aggressive optimization hurts locality.
 | `player.py` | offline MIDI→WAV renderer (reference implementation for regression) |
 | `core/` | Nuked OPM (LGPL-2.1) and emu2149 (MIT) sources |
 | `tool/` | bank inspection, acoustic audit, pool scanning, bank builder |
-| `build_exe.ps1` | one-command EXE build |
+| `build_exe.ps1` | one-command build for the compact player |
+| `build_exe_ui.ps1` | one-command build for the visualizer |
 
 ---
 
@@ -414,3 +455,5 @@ SSG/PCM routing.
 - [mdxtools](https://github.com/vampirefrog/mdxtools) — `mdx2opm`
 - Voice banks extracted from [necopn-drv-reverse](https://github.com/EriczjrWinter/necopn-drv-reverse)
 - The realtime engine grew out of the author's offline OPM MIDI renderer
+- The visualizer UI is ported from [OPNA-MIDI-Realtime](https://github.com/EriczjrWinter/OPNA-MIDI-Realtime)
+- [Cubic 11](https://github.com/ACh-K/Cubic-11) pixel font (OFL-1.1)

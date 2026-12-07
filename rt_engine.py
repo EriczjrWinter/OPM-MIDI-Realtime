@@ -93,6 +93,9 @@ class Renderer:
         return y
 
     def _chunk(self, n):
+        # 可视化 UI 需要知道"这一块音频对应的时间"，用来给寄存器日志打时间戳
+        if hasattr(self.core, "set_capture_time"):
+            self.core.set_capture_time(self.frame / self.sr)
         self.core.generate_into(n, self._buf)
         opm = np.frombuffer(self._buf, dtype="<i2", count=2 * n)
         if self.ssg is None and self.pcm is None and self.oki is None and self.master == 1.0:

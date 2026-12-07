@@ -1,0 +1,129 @@
+GM#,Family,Source,Name
+0,piano,TOUHOU idx0,TH_声音较短的Piano_TH02_1
+1,piano,TOUHOU idx1,TH_单音的Piano（高音）
+2,piano,TOUHOU idx2,TH_有和弦的Piano
+3,piano,TOUHOU idx3,TH_Piano（有向下的五度和弦，貌似叫转置？）
+4,piano,TOUHOU idx4,TH_纯音Piano，有LFO
+5,piano,TOUHOU idx5,TH_像42的Piano，但音量大太多
+6,piano,TOUHOU idx6,TH_低音Piano与高音敲击类混合
+7,piano,TOUHOU idx7,TH_有和弦的Piano_TH3_8
+8,chroma,NECOPN#8,NEC_Celesta
+9,chroma,NECOPN#9,NEC_Glockenspiel
+10,chroma,NECOPN#10,NEC_Music_Box
+11,chroma,NECOPN#11,NEC_Vibraphone
+12,chroma,NECOPN#12,NEC_Marimba
+13,chroma,NECOPN#13,NEC_Xylophone
+14,chroma,NECOPN#14,NEC_Tubular_Bells
+15,chroma,NECOPN#15,NEC_Dulcimer
+16,organ,NECOPN#16,NEC_Drawbar_Organ
+17,organ,NECOPN#17,NEC_Percussive_Organ
+18,organ,NECOPN#18,NEC_Rock_Organ
+19,organ,NECOPN#19,NEC_Church_Organ
+20,organ,NECOPN#20,NEC_Reed_Organ
+21,organ,NECOPN#21,NEC_Accordion
+22,organ,NECOPN#22,NEC_Harmonica
+23,organ,NECOPN#23,NEC_Tango_Accordion
+24,guitar,TOUHOU idx0,TH_吉他_TH2_6
+25,guitar,TOUHOU idx1,TH_吉他
+26,guitar,TOUHOU idx2,TH_类似于电吉他
+27,guitar,TOUHOU idx3,TH_电吉他
+28,guitar,TOUHOU idx4,TH_电吉他
+29,guitar,TOUHOU idx5,TH_吉他（高音，比较响亮）
+30,guitar,TOUHOU idx6,TH_吉他（高音）
+31,guitar,TOUHOU idx7,TH_吉他（中音）
+32,bass,TOUHOU idx0,TH_低音贝斯
+33,bass,TOUHOU idx1,TH_高音贝斯_TH2_10
+34,bass,TOUHOU idx2,TH_低音贝斯
+35,bass,TOUHOU idx3,TH_贝斯（轻）
+36,bass,TOUHOU idx4,TH_贝斯（重）
+37,bass,TOUHOU idx5,TH_贝斯（轻）
+38,bass,TOUHOU idx6,TH_贝斯（Sustain较长）
+39,bass,TOUHOU idx7,TH_低音管类或锯齿波_TH4_26
+40,strings,TOUHOU idx0,TH_弦类，声音比较重_TH2_10
+41,strings,TOUHOU idx1,TH_弦类，延音较长_TH2_10
+42,strings,TOUHOU idx2,TH_弦类，哇呜声_TH2_10
+43,strings,TOUHOU idx3,TH_类似于弦类（高音）
+44,strings,TOUHOU idx4,TH_弦类
+45,strings,TOUHOU idx5,"TH_锯齿波（有和弦）_TH1_6,_TH4_12"
+46,strings,TOUHOU idx6,TH_弦类or管类？
+47,strings,TOUHOU idx7,TH_介于弦类与管类之间
+48,ensemble,NECOPN#48,NEC_String_Ensemble_1
+49,ensemble,NECOPN#49,NEC_String_Ensemble_2
+50,ensemble,NECOPN#50,NEC_SynthStrings_1
+51,ensemble,NECOPN#51,NEC_SynthStrings_2
+52,ensemble,NECOPN#52,NEC_Choir_Aahs
+53,ensemble,NECOPN#53,NEC_Voice_Oohs
+54,ensemble,NECOPN#54,NEC_Synth_Voice
+55,ensemble,NECOPN#55,NEC_Orchestra_Hit
+56,brass,TOUHOU idx0,"TH_Trumpet_TH4_17,_27"
+57,brass,TOUHOU idx1,TH_Trumpet
+58,brass,TOUHOU idx2,"TH_Trumpet_TH4_17,_27"
+59,brass,TOUHOU idx3,TH_Trumpet
+60,brass,TOUHOU idx4,"TH_Trumpet_TH4_17,_27"
+61,brass,TOUHOU idx5,TH_Trumpet
+62,brass,TOUHOU idx6,"TH_Trumpet_TH4_17,_27"
+63,brass,TOUHOU idx7,TH_Trumpet
+64,reed,NECOPN#64,NEC_Soprano_Sax
+65,reed,NECOPN#65,NEC_Alto_Sax
+66,reed,NECOPN#66,NEC_Tenor_Sax
+67,reed,NECOPN#67,NEC_Baritone_Sax
+68,reed,NECOPN#68,NEC_Oboe
+69,reed,NECOPN#69,NEC_English_Horn
+70,reed,NECOPN#70,NEC_Bassoon
+71,reed,NECOPN#71,NEC_Clarinet
+72,pipe,TOUHOU idx0,TH_管类
+73,pipe,TOUHOU idx1,TH_介于管类和打击类之间的一种_TH2_10
+74,pipe,TOUHOU idx2,TH_管类（？）
+75,pipe,TOUHOU idx3,TH_中音管类或锯齿波_TH4_27
+76,pipe,TOUHOU idx4,TH_类似Sax
+77,pipe,TOUHOU idx5,TH_吹管类or笛声
+78,pipe,TOUHOU idx6,TH_吹管类
+79,pipe,TOUHOU idx7,TH_管类或锯齿波_TH4_6
+80,lead,TOUHOU idx0,TH_类似于锯齿波
+81,lead,TOUHOU idx1,TH_类似于锯齿波
+82,lead,TOUHOU idx2,TH_有LFO的锯齿波
+83,lead,TOUHOU idx3,TH_八度混合的锯齿波
+84,lead,TOUHOU idx4,TH_类似于锯齿波
+85,lead,TOUHOU idx5,TH_类似于锯齿波
+86,lead,TOUHOU idx6,TH_有LFO的锯齿波
+87,lead,TOUHOU idx7,TH_八度混合的锯齿波
+88,pad,NECOPN#88,NEC_Pad_1_(new_age)
+89,pad,NECOPN#89,NEC_Pad_2_(warm)
+90,pad,NECOPN#90,NEC_Pad_3_(polysynth)
+91,pad,NECOPN#91,NEC_Pad_4_(choir)
+92,pad,NECOPN#92,NEC_Pad_5_(bowed)
+93,pad,NECOPN#93,NEC_Pad_6_(metallic)
+94,pad,NECOPN#94,NEC_Pad_7_(halo)
+95,pad,NECOPN#95,NEC_Pad_8_(sweep)
+96,fx,NECOPN#96,NEC_FX_1_(rain)
+97,fx,NECOPN#97,NEC_FX_2_(soundtrack)
+98,fx,NECOPN#98,NEC_FX_3_(crystal)
+99,fx,NECOPN#99,NEC_FX_4_(atmosphere)
+100,fx,NECOPN#100,NEC_FX_5_(brightness)
+101,fx,NECOPN#101,NEC_FX_6_(goblins)
+102,fx,NECOPN#102,NEC_FX_7_(echoes)
+103,fx,NECOPN#103,NEC_FX_8_(sci-fi)
+104,ethnic,NECOPN#104,NEC_Sitar
+105,ethnic,NECOPN#105,NEC_Banjo
+106,ethnic,NECOPN#106,NEC_Shamisen
+107,ethnic,NECOPN#107,NEC_Koto
+108,ethnic,NECOPN#108,NEC_Kalimba
+109,ethnic,NECOPN#109,NEC_Bag_pipe
+110,ethnic,NECOPN#110,NEC_Fiddle
+111,ethnic,NECOPN#111,NEC_Shanai
+112,perc,TOUHOU idx0,TH_低沉的咚
+113,perc,TOUHOU idx1,TH_Diu_撞钟声？有很长的延音_TH2_10
+114,perc,TOUHOU idx2,TH_打大铁片的声音
+115,perc,TOUHOU idx3,TH_打小鼓的声音
+116,perc,TOUHOU idx4,TH_合成类音色（有啧哇呜的打击声）
+117,perc,TOUHOU idx5,TH_94变短变成打击塑料袋的声音_TH1_10
+118,perc,TOUHOU idx6,TH_类似爆瓶盖的打击声
+119,perc,TOUHOU idx7,TH_类似Tom的高音打击声
+120,sfx,TOUHOU idx0,TH_细绳断了的声音
+121,sfx,TOUHOU idx1,"TH_噪音_TH1,_TH4"
+122,sfx,TOUHOU idx2,TH_打爆密封塑料袋的声音（轻）_TH5
+123,sfx,TOUHOU idx3,TH_声呐探测器的声音
+124,sfx,TOUHOU idx4,TH_噪音_TH5_13
+125,sfx,TOUHOU idx5,TH_玻璃汽水瓶爆瓶盖或打瓶子声音_TH3_11
+126,sfx,TOUHOU idx6,TH_细绳断了的声音
+127,sfx,TOUHOU idx7,"TH_噪音_TH1,_TH4"

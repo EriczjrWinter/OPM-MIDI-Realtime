@@ -64,12 +64,16 @@ gcc -O2 -shared -static -o ssg.dll core\emu2149-main\emu2149.c core\emu2149-main
 
 ```powershell
 python -m pip install pyinstaller
-.\build_exe.ps1                    # 窗口版
+.\build_exe.ps1                    # 简洁版（窗口）
 .\build_exe.ps1 -Console           # 带控制台，排错用
 .\build_exe.ps1 -Name MyPlayer     # 改名字
+.\build_exe_ui.ps1                 # 可视化版 OPM-RT-UI.exe
 ```
 
-产物：`dist\OPMMIDI-RT.exe`，约 **24.7 MB**。
+产物：`dist\OPMMIDI-RT.exe` 约 **24.8 MB**，`dist\OPM-RT-UI.exe` 约 **25.5 MB**。
+
+可视化版多带了两样东西：`fonts/`（Cubic 11 像素字体，OFL）和几个 `.opm` 音色库；
+入口是 `ui_visualizer.py`，走的是 `opm_ui.py` 这层适配，不需要改核心代码。
 
 ### 三个必须做对的参数
 
