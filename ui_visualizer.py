@@ -1865,6 +1865,24 @@ class Visualizer:
             self._frame += 1
             frame = self._frame
             playing = bool(self.session is not None and self.session.playing)
+            # 播完之后：循环就从头重建，不循环就停
+            if (self.session is not None and self.session.playing
+                    and self.session.finished):
+                if self.loop_var.get():
+                    try:
+                        self.session.seek(0.0)
+                        self._last_pos = 0.0
+                        self._paused_pos = None
+                        self._audio_snapshot = np.zeros(0, dtype=np.int16)
+                        self._ch_last = {}
+                        self._fm_active = {}
+                        self._ui_dirty = True
+                    except Exception as e:
+                        self.status.config(text=f"loop failed: {e}")
+                else:
+                    self._stop()
+                    self.root.after(33, self._refresh)
+                    return
             if self._was_playing and not playing:
                 self._ui_dirty = True
             self._was_playing = playing
